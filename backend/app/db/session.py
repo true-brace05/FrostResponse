@@ -1,7 +1,26 @@
+"""SQLAlchemy 2.x session management for FrostResponse."""
+
+from __future__ import annotations
+
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
-from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db.models import Base
+from app.db.models.farmer import Farmer
+from app.db.models.field import Field
+from app.db.models.field_season import FieldSeason
+from app.db.models.weather_record import WeatherRecord
+from app.db.models.risk_rule import RiskRule
+from app.db.models.risk_assessment import RiskAssessment
+from app.db.models.knowledge_document import KnowledgeDocument
+from app.db.models.knowledge_chunk import KnowledgeChunk
+from app.db.models.assessment_evidence import AssessmentEvidence
+from app.db.models.action_plan import ActionPlan
+from app.db.models.action_item import ActionItem
+from app.db.models.farmer_feedback import FarmerFeedback
+from app.db.models.notification import Notification
 
 from app.core.config import Settings
 
@@ -21,23 +40,15 @@ AsyncSessionLocal = sessionmaker(
     autocommit=False,
 )
 
-Base = declarative_base()
+
+def get_session_context():
+    """Get async session context for dependency injection."""
+    return AsyncSessionLocal
 
 
-#getter for the engine
-def get_engine() -> AsyncEngine:
-    return engine
-
-
-# Getter for session factory
-def get_session():
+def get_async_session():
+    """FastAPI dependency that provides an async session."""
     return AsyncSessionLocal()
-
-
-# Context manager for sessions
-async def get_session_context():
-    async with AsyncSessionLocal() as session:
-        yield session
 
 
 # Database health check

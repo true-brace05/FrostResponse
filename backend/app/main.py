@@ -7,6 +7,18 @@ from app.providers.weather import WeatherProviderFactory, MockWeatherProvider
 from app.providers.ai import AIProviderFactory, MockAIProvider
 
 from app.api.routes.health import router as health_router
+from app.api.routes.farmer import router as farmer_router
+from app.api.routes.field import router as field_router
+from app.api.routes.field_season import router as field_season_router
+from app.api.routes.weather_record import router as weather_record_router
+from app.api.routes.risk_rule import router as risk_rule_router
+from app.api.routes.knowledge_document import router as knowledge_document_router
+from app.api.routes.knowledge_chunk import router as knowledge_chunk_router
+from app.api.routes.assessment_evidence import router as assessment_evidence_router
+from app.api.routes.action_plan import router as action_plan_router
+from app.api.routes.action_item import router as action_item_router
+from app.api.routes.farmer_feedback import router as farmer_feedback_router
+from app.api.routes.notification import router as notification_router
 
 # Create settings instance
 settings = Settings()
@@ -14,6 +26,19 @@ settings = Settings()
 # API v1 router with prefix /api/v1
 api_router = APIRouter(prefix="/api/v1")
 api_router.include_router(health_router)
+api_router.include_router(farmer_router)
+api_router.include_router(field_router)
+api_router.include_router(field_season_router)
+api_router.include_router(weather_record_router)
+api_router.include_router(risk_rule_router)
+api_router.include_router(knowledge_document_router)
+api_router.include_router(knowledge_chunk_router)
+api_router.include_router(assessment_evidence_router)
+api_router.include_router(action_plan_router)
+api_router.include_router(action_item_router)
+api_router.include_router(farmer_feedback_router)
+api_router.include_router(notification_router)
+
 
 # Provider routes - no prefix here since api_router already has /api/v1
 provider_router = APIRouter(tags=["providers"])
